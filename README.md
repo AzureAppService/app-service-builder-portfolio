@@ -24,7 +24,9 @@ Open the URL printed by Astro. To check the project, run `npm run lint`, `npm ru
 ## Deploy
 
 1. Use an Azure development/test subscription with permission to create Builder apps in [West US 2](https://builder.appservice.azure.com/docs/resources/regions/). Commit and push your changes to your fork, keeping `builder.yaml` and `package-lock.json` at its root.
-2. Follow the [Builder Portal quickstart](https://builder.appservice.azure.com/docs/quickstarts/portal/) to create and deploy an app from your fork and branch. Grant the Builder GitHub App access to your fork when prompted. For a local-only deployment, use [ZIP deploy](https://builder.appservice.azure.com/docs/guides/deploy-zip-source/): place `builder.yaml` at the archive root and exclude `.env*`, `node_modules/`, `.astro/`, and `dist/`. Builder runs the build and publishes `dist/`.
+2. Follow the [Builder Portal quickstart](https://builder.appservice.azure.com/docs/quickstarts/portal/) to create and deploy an app from your fork and branch. Grant the Builder GitHub App access to your fork when prompted. Builder runs the build and publishes `dist/`.
 3. When **Versions** shows that deployment succeeded, open **Browse** from the app's Overview. Open a case study and check that the contact link uses your email address.
 
 No managed identity, connection, or environment variables are required. You can also deploy `dist/` to another static host. Project links use explicit `.html` paths so they work on static hosts that don't resolve nested directory indexes.
+
+For local source, follow the [Builder CLI ZIP walkthrough](https://builder.appservice.azure.com/docs/guides/deploy-zip-source/). Put `builder.yaml` at the ZIP root and exclude `.env*`, `node_modules/`, `.astro/`, and `dist/`. In `builder app deploy`, pass both `--source-archive` for the ZIP and `--manifest` for the separate `builder.yaml`, which must match the archived file byte for byte. ZIP-only requests aren't ready in the shared preview.
