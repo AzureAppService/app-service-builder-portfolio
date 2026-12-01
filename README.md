@@ -6,14 +6,14 @@ A portfolio starter for designers and developers. It includes a homepage with a 
 
 ## Run locally
 
-With Node.js 24 and npm:
+Clone your fork (or this repository) and run these commands from the repository root with Node.js 24 and npm:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-To check the project, run `npm run lint`, `npm run build`, then `npm test`. The tests read the built pages in `dist/`.
+Open the URL printed by Astro. To check the project, run `npm run lint`, `npm run build`, then `npm test`. The tests read the built pages in `dist/`; run `npx astro preview` to browse that build locally.
 
 ## Make it yours
 
@@ -23,6 +23,8 @@ To check the project, run `npm run lint`, `npm run build`, then `npm test`. The 
 
 ## Deploy
 
-Create your own repository with these files or make a ZIP of the source. Keep `builder.yaml` and the lockfile at the root; exclude `.env*`, `node_modules/`, `.astro/`, and `dist/`. Deploy using [App Service Builder](https://builder.appservice.azure.com/docs/) and choose your repository or [upload the ZIP](https://builder.appservice.azure.com/docs/guides/deploy-zip-source/). Builder compiles Astro and publishes `dist/`. You can also deploy `dist/` to another static host.
+1. Use an Azure development/test subscription with permission to create Builder apps in [West US 2](https://builder.appservice.azure.com/docs/resources/regions/). Commit and push your changes to your fork, keeping `builder.yaml` and `package-lock.json` at its root.
+2. Follow the [Builder Portal quickstart](https://builder.appservice.azure.com/docs/quickstarts/portal/) to create and deploy an app from your fork and branch. Grant the Builder GitHub App access to your fork when prompted. For a local-only deployment, use [ZIP deploy](https://builder.appservice.azure.com/docs/guides/deploy-zip-source/): place `builder.yaml` at the archive root and exclude `.env*`, `node_modules/`, `.astro/`, and `dist/`. Builder runs the build and publishes `dist/`.
+3. When **Versions** shows that deployment succeeded, open **Browse** from the app's Overview. Open a case study and check that the contact link uses your email address.
 
-Project links use explicit `.html` paths so they work on static hosts that don't resolve nested directory indexes.
+No managed identity, connection, or environment variables are required. You can also deploy `dist/` to another static host. Project links use explicit `.html` paths so they work on static hosts that don't resolve nested directory indexes.
