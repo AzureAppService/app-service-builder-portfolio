@@ -2,8 +2,6 @@
 
 A portfolio starter for designers and developers. It includes a homepage with a project grid, separate Markdown case studies, an About section, and a direct email link. The published site needs no server, database, or Azure services other than the host.
 
-[View the hosted demo](https://starter-portfolio-standalone-969c9238.app.westus2.builderapps.dev).
-
 ## Run locally
 
 Clone your fork (or this repository) and run these commands from the repository root with Node.js 24 and npm:
